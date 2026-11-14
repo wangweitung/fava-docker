@@ -27,8 +27,8 @@ jobs:
             exit 1
           fi
           
-          # 修复2：兼容带/不带 v 前缀，且过滤非语义化版本的 Tag
-          LATEST_TAG=$(echo "$TAG_CONTENT" | jq -r '.[].name | select(test("^v?\\d+\\.\\d+\\.\\d+$")) | sub("^v"; "")' | head -n1)
+          # 修复2：兼容带/不带 v 前缀，两段或三段版本号（如 v1.31、v1.30.16）
+          LATEST_TAG=$(echo "$TAG_CONTENT" | jq -r '.[].name | select(test("^v?\\d+(\\.\\d+){1,2}$")) | sub("^v"; "")' | head -n1)
           
           # 验证版本是否有效
           if [ -z "$LATEST_TAG" ] || [ "$LATEST_TAG" = "null" ]; then
